@@ -1,3 +1,5 @@
+# Responsive image slider (with lazy loading) - pure JS
+
 # Sequential image fade in
 ```
 <!DOCTYPE html>
