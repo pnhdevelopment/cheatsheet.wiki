@@ -124,3 +124,70 @@ To be continued...
 </body>
 </html>
 ```
+
+
+# Sticky footer
+
+#footer {
+   position:fixed;
+   left:0px;
+   bottom:0px;
+   height:32px;
+   width:100%;
+   background:#333;
+}
+/* IE 6 */
+* html #footer {
+   position:absolute;
+   top:expression((0-(footer.offsetHeight)+(document.documentElement.clientHeight ? document.documentElement.clientHeight : document.body.clientHeight)+(ignoreMe = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop))+'px');
+}
+
+
+
+# Add a “loading image” to, well, loading images
+img {
+   background: url(loader.gif) no−repeat 50% 50%;
+}
+
+
+
+# Add a drop cap
+A.k.a. how to make the first letter of your article bigger than the rest, all classic style.
+
+
+
+
+# Having multiple columns
+#columns-3 {
+   text-align: justify;
+   -moz-column-count: 3;
+   -moz-column-gap: 12px;
+   -moz-column-rule: 1px solid #c4c8cc;
+   -webkit-column-count: 3;
+   -webkit-column-gap: 12px;
+   -webkit-column-rule: 1px solid #c4c8cc;
+}
+
+
+
+# Basic Link Rollover as CSS Sprite
+
+a {
+       display: block;
+       background: url(sprite.png) no-repeat;
+       height: 30px;
+       width: 250px;
+}
+
+a:hover {
+       background-position: 0 -30px;
+}
+
+
+
+
+# CSS Resets
+
+https://bitsofco.de/a-look-at-css-resets-in-2018/
+https://meyerweb.com/eric/tools/css/reset/
+https://css-tricks.com/reboot-resets-reasoning/
