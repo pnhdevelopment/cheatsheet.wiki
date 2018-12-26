@@ -1,3 +1,53 @@
+JavaScript has only three primitive data types: String, Number, and Boolean. Everything else (if it’s not null or undefined) can have properties added to it.
+Note: Even though String is a primitive type ("hi"), there is another incarnation of String in JavaScript which is an object (new String("hi"))
+
+
+var a = {}; // create a new object 
+a.b = 'hello';
+
+
+
+Accordion menu
+
+See:
+* https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_accordion_symbol
+* https://codepen.io/fainder/pen/AydHJ
+
+Closures
+JavaScript variables can belong to the local or global scope.
+
+Global variables can be made local (private) with closures.
+
+
+
+## Node.js based tooling
+
+Mocha.js
+Express.js
+Broccoli
+Webpack
+Meteor
+Keystone
+Passport.js
+Socket.io
+MEAN.JS
+ActionHero is a Node.js API server and framework that offers custom packages for companies of all sizes with high-end customer support.
+Restify
+
+
+
+Fade in images on load
+
+https://www.abeautifulsite.net/a-clean-fade-in-effect-for-webpages
+https://davidwalsh.name/lazyload-image-fade
+https://alligator.io/js/simple-page-fade-in/
+
+
+Toggling classes
+
+
+
+
 # Responsive image slider (with lazy loading) - pure JS
 
 To be continued...
