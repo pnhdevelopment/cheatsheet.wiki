@@ -4,9 +4,16 @@
 * [Sticky footer](#sticky-footer)
 * [Centering things](#centering-things)
 * [CSS Resets](#css-resets)
+* [Add a drop cap](#add-a-drop-cap)
+* [CSS columns](#css-columns)
+* [Backgrounds](#backgrounds)
+* [Grid system with flexbox](#grid-system-with-flexbox)
+* [Loading images as backgrounds](#loading-images-as-backgrounds)
+* [CSS sliding button icon](#css-sliding-button-icon)
+* [Basic Link Rollover as CSS Sprite](#basic-link-rollover-as-css-sprite)
 
 
-# Responsive image columns
+## Responsive image columns
 ```
 <!DOCTYPE html>
 <html>
@@ -70,7 +77,7 @@
 ```
 
 
-# Sticky footer
+## Sticky footer
 
 ```
 <!DOCTYPE html>
@@ -107,9 +114,9 @@
 </html>
 ```
 
-# Centering things
+## Centering things
 
-## Vertically and horizontally
+### Vertically and horizontally
 
 ```
   <style>
@@ -129,7 +136,7 @@
   </section>
 ```
 
-## Horizontally centering a block element
+### Horizontally centering a block element
 ```
 <style>
 .center {
@@ -145,7 +152,7 @@
 ```
 
 
-## Horizontally centering an inline-block element
+### Horizontally centering an inline-block element
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -174,7 +181,7 @@
 </html>
 ```
 
-## Horizontally centering a block element
+### Horizontally centering a block element
 
 ```
 <!DOCTYPE html>
@@ -201,8 +208,151 @@ img {
 ```
 
 
-# CSS Resets
+## CSS Resets
 
 * https://bitsofco.de/a-look-at-css-resets-in-2018
 * https://meyerweb.com/eric/tools/css/reset
 * https://css-tricks.com/reboot-resets-reasoning
+
+
+## Add a drop cap
+```
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  <style>
+p:first-child:first-letter {
+  color: #903;
+  float: left;
+  font-family: Georgia;
+  font-size: 75px;
+  line-height: 60px;
+  padding-top: 4px;
+  padding-right: 8px;
+  padding-left: 3px;
+}
+  </style>
+</head>
+<body>
+
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Expedita, modi corporis voluptates, distinctio nemo animi voluptatem! Maxime facere tempora, eveniet ducimus enim nam in accusamus, possimus consectetur nulla animi asperiores!</p>
+  
+</body>
+</html>
+```
+See also:
+* https://alligator.io/css/drop-caps
+
+
+
+## CSS columns
+```
+#columns-3 {
+   text-align: justify;
+   -moz-column-count: 3;
+   -moz-column-gap: 12px;
+   -moz-column-rule: 1px solid #c4c8cc;
+   -webkit-column-count: 3;
+   -webkit-column-gap: 12px;
+   -webkit-column-rule: 1px solid #c4c8cc;
+}
+```
+See also:
+
+* https://www.w3schools.com/css/css3_multiple_columns.asp
+* https://css-tricks.com/guide-responsive-friendly-css-columns/
+
+
+
+
+## Backgrounds
+```
+.header {
+  background-color: #fff;
+  background-image: url(image.gif);
+  background-repeat: no-repeat;
+  background-position: top left; 
+}
+
+It can be short-handed into the following:
+
+.header {
+      background: #fff url(image.gif) no-repeat top left
+    }
+```
+
+```
+background-size: 100%;
+
+html,body {
+    background: url(images/bg.jpg) no-repeat center center fixed;
+    -webkit-background-size: cover; /* For WebKit*/
+    -moz-background-size: cover;    /* Mozilla*/
+    -o-background-size: cover;      /* Opera*/
+    background-size: cover;         /* Generic*/
+}
+
+background-size: 100% 100%; 
+
+background: url('img.png') no-repeat; 
+background-size: 100%;
+
+.stretch {
+            background: url(images/bg.jpg) no-repeat center center fixed;
+            -webkit-background-size: cover;
+            -moz-background-size: cover;
+            -o-background-size: cover;
+            background-size: cover;
+}
+```
+
+* https://css-tricks.com/perfect-full-page-background-image/
+* https://www.w3schools.com/css/tryit.asp?filename=trycss_background-image_attachment
+* https://www.w3schools.com/csSref/css3_pr_background-size.asp
+* https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Backgrounds_and_Borders/Scaling_background_images
+* https://www.lifewire.com/stretch-background-image-3466979
+
+
+
+
+## Grid system with flexbox
+
+* https://philipwalton.github.io/solved-by-flexbox/demos/holy-grail/
+* https://philipwalton.github.io/solved-by-flexbox/demos/input-add-ons/
+* https://philipwalton.github.io/solved-by-flexbox/demos/media-object/
+* https://philipwalton.github.io/solved-by-flexbox/demos/vertical-centering/
+
+
+
+## Loading images as backgrounds
+```
+img {
+   background: url(loader.gif) no−repeat 50% 50%;
+}
+```
+
+
+
+## CSS sliding button icon
+
+* https://codepen.io/harismahmood89/pen/IpLst
+* http://jsfiddle.net/Marcel/h9EX9/1/
+
+
+
+## Basic Link Rollover as CSS Sprite
+```
+a {
+       display: block;
+       background: url(sprite.png) no-repeat;
+       height: 30px;
+       width: 250px;
+}
+
+a:hover {
+       background-position: 0 -30px;
+}
+```
