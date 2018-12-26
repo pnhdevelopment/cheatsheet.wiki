@@ -1,6 +1,3 @@
-
-
-
 # Responsive image columns
 ```
 <!DOCTYPE html>
