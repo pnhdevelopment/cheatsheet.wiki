@@ -1,9 +1,9 @@
 # Table of contents
 
-* [Responsive image columns](responsive-image-columns)
-* [Sticky footer](sticky-footer)
-* [Centering things](centering-things)
-* [CSS Resets](css-resets)
+* [Responsive image columns](#responsive-image-columns)
+* [Sticky footer](#sticky-footer)
+* [Centering things](#centering-things)
+* [CSS Resets](#css-resets)
 
 
 # Responsive image columns
