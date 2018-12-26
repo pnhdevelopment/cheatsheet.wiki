@@ -1,3 +1,11 @@
+# Table of contents
+
+* [Responsive image columns](responsive-image-columns)
+* [Sticky footer](sticky-footer)
+* [Centering things](centering-things)
+* [CSS Resets](css-resets)
+
+
 # Responsive image columns
 ```
 <!DOCTYPE html>
@@ -35,9 +43,7 @@
     }
   </style>
 </head>
-<body>
-
-  
+<body>  
   <div class="wrapper">
     <img src="https://www.w3schools.com/w3images/wedding.jpg">
     <img src="https://www.w3schools.com/w3images/rocks.jpg">
@@ -59,7 +65,6 @@
     <img src="https://www.w3schools.com/w3images/rocks.jpg">
     <img src="https://www.w3schools.com/w3images/underwater.jpg">
   </div>
-  
 </body>
 </html>
 ```
@@ -67,90 +72,42 @@
 
 # Sticky footer
 
-#footer {
-   position:fixed;
-   left:0px;
-   bottom:0px;
-   height:32px;
-   width:100%;
-   background:#333;
-}
-/* IE 6 */
-* html #footer {
-   position:absolute;
-   top:expression((0-(footer.offsetHeight)+(document.documentElement.clientHeight ? document.documentElement.clientHeight : document.body.clientHeight)+(ignoreMe = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop))+'px');
-}
-
-
-
-# Add a “loading image” to, well, loading images
-img {
-   background: url(loader.gif) no−repeat 50% 50%;
-}
-
-
-
-# Add a drop cap
-A.k.a. how to make the first letter of your article bigger than the rest, all classic style.
-
-
-
-
-# Having multiple columns
-#columns-3 {
-   text-align: justify;
-   -moz-column-count: 3;
-   -moz-column-gap: 12px;
-   -moz-column-rule: 1px solid #c4c8cc;
-   -webkit-column-count: 3;
-   -webkit-column-gap: 12px;
-   -webkit-column-rule: 1px solid #c4c8cc;
-}
-
-
-
-# Basic Link Rollover as CSS Sprite
-
-a {
-       display: block;
-       background: url(sprite.png) no-repeat;
-       height: 30px;
-       width: 250px;
-}
-
-a:hover {
-       background-position: 0 -30px;
-}
-
-
-
-
-# CSS Resets
-
-https://bitsofco.de/a-look-at-css-resets-in-2018/
-https://meyerweb.com/eric/tools/css/reset/
-https://css-tricks.com/reboot-resets-reasoning/
-
-
-# Backgrounds
 ```
-.header {
-	background-color: #fff;
-	background-image: url(image.gif);
-	background-repeat: no-repeat;
-	background-position: top left; 
-}
-
-It can be short-handed into the following:
-
-.header {
-      background: #fff url(image.gif) no-repeat top left
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  <style>
+    body{
+      margin: 0;
     }
-```
+    .Site {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+    }
 
+    .Site-content {
+      flex: 1;
+    }
+    footer{
+      background: grey;
+      padding: 1rem;
+    }
+  </style>
+</head>
+
+  <body class="Site">
+  <header>Header</header>
+  <main class="Site-content">Site content</main>
+  <footer>Footer</footer>
+</body>
+</html>
+```
 
 # Centering things
-
 
 ## Vertically and horizontally
 
@@ -243,3 +200,9 @@ img {
 </html>
 ```
 
+
+# CSS Resets
+
+* https://bitsofco.de/a-look-at-css-resets-in-2018
+* https://meyerweb.com/eric/tools/css/reset
+* https://css-tricks.com/reboot-resets-reasoning
