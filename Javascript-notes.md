@@ -1,3 +1,5 @@
+## Primitive data types
+
 JavaScript has only three primitive data types: String, Number, and Boolean. Everything else (if it’s not null or undefined) can have properties added to it.
 Note: Even though String is a primitive type ("hi"), there is another incarnation of String in JavaScript which is an object (new String("hi"))
 
@@ -7,50 +9,139 @@ a.b = 'hello';
 
 
 
-Accordion menu
+## Accordion menu
 
 See:
 * https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_accordion_symbol
 * https://codepen.io/fainder/pen/AydHJ
 
-Closures
+
+
+## Closures
 JavaScript variables can belong to the local or global scope.
 
 Global variables can be made local (private) with closures.
 
 
+Variables created without the keyword var, are always global, even if they are created inside a function.
+
+
+
+
+## var, let and const
+
+
+
+
 
 ## Node.js based tooling
 
-Mocha.js
-Express.js
-Broccoli
-Webpack
-Meteor
-Keystone
-Passport.js
-Socket.io
-MEAN.JS
-ActionHero is a Node.js API server and framework that offers custom packages for companies of all sizes with high-end customer support.
-Restify
+* Mocha.js
+* Express.js
+* Broccoli
+* Webpack
+* Meteor
+* Keystone
+* Passport.js
+* Socket.io
+* MEAN.JS
+* ActionHero
+* Restify
 
 
 
-Fade in images on load
+## Fade in images on load
 
-https://www.abeautifulsite.net/a-clean-fade-in-effect-for-webpages
-https://davidwalsh.name/lazyload-image-fade
-https://alligator.io/js/simple-page-fade-in/
+```
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  <style>
+  img {
+      opacity: 1;
+      transition: opacity 0.3s;
+  }
+
+  img[data-src] {
+      opacity: 0;
+  }
+  </style>
+</head>
+<body>
+
+  <img data-src="https://via.placeholder.com/300/09f/fff.png" alt="">
+  
+  
+  <script>
+[].forEach.call(document.querySelectorAll('img[data-src]'), function(img) {
+  img.setAttribute('src', img.getAttribute('data-src'));
+  img.onload = function() {
+    img.removeAttribute('data-src');
+  };
+});
+  </script>
+
+  
+</body>
+</html>
+```
 
 
-Toggling classes
 
+
+
+## Toggling classes
+```
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.mystyle {
+  width: 100%;
+  padding: 25px;
+  background-color: coral;
+  color: white;
+  font-size: 25px;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<p>Click the "Try it" button to toggle between adding and removing the "mystyle" class name of the DIV element:</p>
+
+<button>Try it</button>
+
+<div id="myDIV">
+This is a DIV element.
+</div>
+
+<script>
+
+document.querySelectorAll("button")[0].addEventListener("click", myFunction);
+
+function myFunction() {
+   var element = document.getElementById("myDIV");
+   element.classList.toggle("mystyle");
+}
+</script>
+
+</body>
+</html>
+```
 
 
 
 # Responsive image slider (with lazy loading) - pure JS
 
 To be continued...
+
+
+
 
 
 # Sequential image fade in
