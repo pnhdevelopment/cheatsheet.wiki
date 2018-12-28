@@ -30,7 +30,34 @@ Variables created without the keyword var, are always global, even if they are c
 
 ## var, let and const
 
+var declarations are globally scoped or function/locally scoped. It is globally scoped when a var variable is declared outside a function.
 
+
+let is preferred for variable declaration now. let is block scoped, not function scoped
+
+Just like var, a variable declared with let can be updated within its scope. Unlikevar, a let variable cannot be re-declared within its scope. So while this will work,
+
+    let greeting = "say Hi";
+    greeting = "say Hello instead";
+this will return an error.
+
+    let greeting = "say Hi";
+    let greeting = "say Hello instead";//error: Identifier 'greeting' has already been declared
+
+
+However, if the same variable is defined in different scopes, there will be no error.
+
+    let greeting = "say Hi";
+    if (true) {
+        let greeting = "say Hello instead";
+        console.log(greeting);//"say Hello instead"
+    }
+    console.log(greeting);//"say Hi"
+Why is there no error? This is because both instances are treated as different variables since they have different scopes.
+
+
+
+See also: https://dev.to/sarah_chima/var-let-and-const--whats-the-difference-69e
 
 
 
