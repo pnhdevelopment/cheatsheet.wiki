@@ -1,3 +1,9 @@
+## fade in images as you scroll down
+
+## slide in images as you scroll down
+
+## form validation
+
 ## Primitive data types
 
 JavaScript has only three primitive data types: String, Number, and Boolean. Everything else (if it’s not null or undefined) can have properties added to it.
