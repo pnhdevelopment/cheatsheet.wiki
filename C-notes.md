@@ -1,3 +1,87 @@
+static is a keyword in the C programming language.
+
+
+By default, variables are local to the scope in which they are defined. Variables can be declared as static to increase their scope up to file containing them. As a result, these variables can be accessed anywhere inside a file.
+
+Compare the following:
+```
+#include<stdio.h>
+int runner() {
+    int count = 0;
+    count++;
+    return count;
+}
+
+int main()
+{
+    printf("%d ", runner());
+    printf("%d ", runner());
+    return 0;
+}
+```
+
+```
+#include<stdio.h>
+int runner()
+{
+    static int count = 0;
+    count++;
+    return count;
+}
+
+int main()
+{
+    printf("%d ", runner());
+    printf("%d ", runner());
+    return 0;
+}
+```
+
+By default, functions are global in C. If we declare a function with static, the scope of that function is reduced to the file containing it.
+
+--------------
+
+Pointers are also variables
+
+A pointer is essentially a simple integer variable which holds a memory address that points to a value, instead of holding the actual value itself.
+
+
+A pointer is essentially a simple integer variable which holds a memory address that points to a value, instead of holding the actual value itself.
+
+
+The computer's memory is a sequential store of data, and a pointer points to a specific part of the memory. Our program can use pointers in such a way that the pointers point to a large amount of memory - depending on how much we decide to read from that point on.
+
+--------------
+
+Structures
+
+C structures are special, large variables which contain several named variables inside. Structures are the basic foundation for objects and classes in C.
+
+The most basic example of structures are points, which are a single entity that contains two variables - x and y.
+
+
+int main(int argc, char *argv[])
+
+argv and argc are how command line arguments are passed to main() in C and C++.
+
+argc will be the number of strings pointed to by argv. This will (in practice) be 1 plus the number of arguments, as virtually all implementations will prepend the name of the program to the array.
+
+The variables are named argc (argument count) and argv (argument vector) by convention, but they can be given any valid identifier: int main(int num_args, char** arg_strings) is equally valid.
+
+They can also be omitted entirely, yielding int main(), if you do not intend to process command line arguments.
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Types of variables in C
 Integers - whole numbers which can be either positive or negative. Defined using char, int, short, long or long long.
 Unsigned integers - whole numbers which can only be positive. Defined using unsigned char, unsigned int, unsigned short, unsigned long or unsigned long long.
