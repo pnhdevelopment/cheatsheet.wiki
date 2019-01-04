@@ -146,6 +146,8 @@ Arrays are defined using a very straightforward syntax:
 int numbers[10];
 ```
 
+* See https://www.tutorialspoint.com/cprogramming/c_arrays.htm
+
 
 ## Strings
 
