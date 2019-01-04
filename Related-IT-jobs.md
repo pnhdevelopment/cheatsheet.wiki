@@ -1,6 +1,3 @@
-THIS INFO TO GO INTO YOUR GIT WIKI
-
-
 
 ## Solution architect
 
