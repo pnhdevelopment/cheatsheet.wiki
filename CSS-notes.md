@@ -2,6 +2,7 @@
 
 * [Responsive image columns](#responsive-image-columns)
 * [Sticky footer](#sticky-footer)
+* [Sticky footer Angular](#sticky-footer-angular)
 * [Centering things](#centering-things)
 * [CSS Resets](#css-resets)
 * [Add a drop cap](#add-a-drop-cap)
@@ -11,6 +12,8 @@
 * [Loading images as backgrounds](#loading-images-as-backgrounds)
 * [CSS sliding button icon](#css-sliding-button-icon)
 * [Basic Link Rollover as CSS Sprite](#basic-link-rollover-as-css-sprite)
+
+
 
 
 ## Responsive image columns
@@ -113,6 +116,43 @@
 </body>
 </html>
 ```
+
+
+## Sticky footer Angular
+
+styles.scss
+```
+html, 
+body {
+  height: 100%;
+}
+```
+
+
+app.component.scss
+```
+:host {
+  display: flex;
+  height: 100%; // used percent instead of vh due to safari bug.
+  flex-direction: column;
+}
+
+.Site-content {
+  flex: 1;
+}
+```
+
+app.component.html
+```
+<header>...</header>
+<main class="Site-content">..</main>
+<footer>...</footer>
+```
+
+For sass, replace `:host` with `\:host`
+
+
+
 
 ## Centering things
 
