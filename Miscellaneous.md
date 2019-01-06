@@ -1,0 +1,34 @@
+Miscellaneous
+
+## Adobe XD Shortcuts
+
+Write info here
+
+
+## Internet of things (IoT)
+
+The Internet of things (IoT) is the network of devices, vehicles, and home appliances that contain electronics, software, actuators, and connectivity which allows these things to connect, interact and exchange data.
+
+IoT involves extending Internet connectivity beyond standard devices, such as desktops, laptops, smartphones and tablets, to any range of traditionally dumb or non-internet-enabled physical devices and everyday objects. Embedded with technology, these devices can communicate and interact over the Internet, and they can be remotely monitored and controlled.
+
+
+## Service-Oriented Architecture
+
+A service-oriented architecture is essentially a collection of services. These services communicate with each other. The communication can involve either simple data passing or it could involve two or more services coordinating some activity. Some means of connecting services to each other is needed.
+
+
+
+## Microservices
+
+* Services are fine-grained and the protocols are lightweight.
+* The benefit of decomposing an application into different smaller services is that it improves modularity.
+* Services in a microservice architecture are independently deployable.
+
+Services can be implemented using different programming languages, databases, hardware and software environment, depending on what fits best.[1]. This does not mean that a single microservice is written in a patchwork of programming languages. While it is almost certainly the case that different components that the service is composed of, will require different languages or API's (example, the web server layer may be in Java or Javascript, but the database may use SQL to communicate to an RDBMS), this is really reflective of a comparison to the monolithic architecture style. If a monolithic application were to be re-implemented as a set of microservices, then the individual services could pick their own implementing languages. So one microservice could pick Java for the web layer, and another microservice could pick a Node.js based implementation, but within each microservice component, the implementing language would be unifor
+
+A Microservice is not a layer within a monolithic application (example, the web controller, or the backend-for-frontend[10]). 
+
+Naturally enforces a modular structure.
+Lends itself to a continuous delivery software development process. A change to a small part of the application only requires rebuilding and redeploying only one or a small number of servic
+
+It is quite common for such an architectural style to be adopted for cloud-native applications, and applications using lightweight container deployment. 
