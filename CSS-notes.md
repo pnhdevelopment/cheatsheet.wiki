@@ -1,5 +1,6 @@
 # Table of contents
 
+* [Form styling](#form-styling)
 * [Responsive image columns](#responsive-image-columns)
 * [Sticky footer](#sticky-footer)
 * [Sticky footer Angular](#sticky-footer-angular)
@@ -14,6 +15,10 @@
 * [Basic Link Rollover as CSS Sprite](#basic-link-rollover-as-css-sprite)
 
 
+## Form styling
+
+* https://codepen.io/diegoleme/pen/cJyjF
+* https://jonathan-harrell.com/advanced-css-form-styling/
 
 
 ## Responsive image columns
