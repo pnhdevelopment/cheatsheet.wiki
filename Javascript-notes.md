@@ -1,12 +1,86 @@
 ## Using XML with Javascript
 * https://www.w3schools.com/xml/dom_intro.asp
-https://www.w3schools.com/xml/xml_parser.asp
-https://www.w3schools.com/xml/dom_examples.asp
-https://developer.mozilla.org/en-US/docs/Web/Guide/Parsing_and_serializing_XML
-https://www.dummies.com/web-design-development/html/how-to-load-xml-with-javascript-on-an-html5-page/
+* https://www.w3schools.com/xml/xml_parser.asp
+* https://www.w3schools.com/xml/dom_examples.asp
+* https://developer.mozilla.org/en-US/docs/Web/Guide/Parsing_and_serializing_XML
+* https://www.dummies.com/web-design-development/html/how-to-load-xml-with-javascript-on-an-html5-page/
+
+
 
 
 ## Pure Javascript popup windows
+
+```
+<button class="trigger">Click here to trigger the modal!</button>
+<div class="modal">
+    <div class="modal-content">
+        <span class="close-button">×</span>
+        <h1>Hello, I am a modal!</h1>
+    </div>
+</div>
+
+.modal {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+    transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+}
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 1rem 1.5rem;
+    width: 24rem;
+    border-radius: 0.5rem;
+}
+.close-button {
+    float: right;
+    width: 1.5rem;
+    line-height: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    background-color: lightgray;
+}
+.close-button:hover {
+    background-color: darkgray;
+}
+.show-modal {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1.0);
+    transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+}
+
+var modal = document.querySelector(".modal");
+var trigger = document.querySelector(".trigger");
+var closeButton = document.querySelector(".close-button");
+
+function toggleModal() {
+    modal.classList.toggle("show-modal");
+}
+
+function windowOnClick(event) {
+    if (event.target === modal) {
+        toggleModal();
+    }
+}
+
+trigger.addEventListener("click", toggleModal);
+closeButton.addEventListener("click", toggleModal);
+window.addEventListener("click", windowOnClick);
+```
+
+
+
 
 ## Fetch API
 ```
@@ -432,16 +506,120 @@ okButton.addEventListener('click', function (event) {
 </html>
 ```
 
+## Fade in images as you scroll down
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  
+  <style>
+    
+    html{
+      box-sizing: border-box;
+    }
+    
+    body{
+      margin: 0;
+    }
+    
+    *, *:before, *:after{
+      box-sizing: inherit;
+    }
+    
+    .align-left{
+      float:left;
+      margin-right: 20px;
+    }
+    
+    .align-right{
+      float: right;
+      margin-left: 20px;
+    }
+    
+    .slide-in{
+      opacity: 0;
+      transition: all 0.5s;
+    }
+    
+    
+  </style>
+  
+</head>
+<body>
 
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
+   
+  <img src="http://via.placeholder.com/440x260" class="align-right">
+  
+  <script>
+    const sliderImages = document.querySelectorAll('.slide-in');
+    
+    function checkslide(e){
+        console.log(e);
+    }
+    
+    function debounce(func, wait = 200, immediate = true){
+      
+      var timeout;
+      
+      return function(){
+        
+        var context = this, args = arguments;
+        
+        var later = function(){
+          timeout = null;
+          if(!immediate) func.apply(context, args);
+        };
+        
+        var callNow = immediate && !timeout;
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+        if(callNow) func.apply(context, args);
+        
+      }
+      
+    }
+    
+    
+    function checkSlide(e){
+      
+      sliderImages.forEach(sliderImage => {
+        
+        const slideInAt = (window.scrollY + window.innerHeight) - sliderImage.height/2;
+        
+        const imageBottom = sliderImage.offsetTop + sliderImage.height;
+        
+        const isHalfShown = slideInAt > sliderimage.offsetTop;
+        
+        const isNotScrolledPast = window.scrollY < imageBottom;
+        
+        
+        if(isHalfShown && isNotScrolledPast){
+          sliderImage.classList.add('active');
+        }else{
+          sliderImage.classList.remove('active');
+        }
+        
+      });
+      
+      
+    }
+    
+    
+    window.addEventListener('scroll', checkSlide);
+    //window.addEventListener('scroll', debounce(checkslide));
+    
+  </script>
+  
+</body>
+</html>
 
-
-
-
-## fade in images as you scroll down
 
 ## slide in images as you scroll down
 
-## form validation
+Variation of the above.
 
 ## Primitive data types
 
@@ -467,8 +645,8 @@ JavaScript variables can belong to the local or global scope.
 
 Global variables can be made local (private) with closures.
 
-
 Variables created without the keyword var, are always global, even if they are created inside a function.
+
 
 
 
@@ -503,6 +681,7 @@ Why is there no error? This is because both instances are treated as different v
 
 
 See also: https://dev.to/sarah_chima/var-let-and-const--whats-the-difference-69e
+
 
 
 
