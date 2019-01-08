@@ -11,28 +11,6 @@
 * https://www.quora.com/What-is-the-best-approach-to-learning-AWS-Cloud
 
 
-
-
-
-
-
-## Using XML with Javascript
-* https://www.w3schools.com/xml/dom_intro.asp
-https://www.w3schools.com/xml/xml_parser.asp
-https://www.w3schools.com/xml/dom_examples.asp
-https://developer.mozilla.org/en-US/docs/Web/Guide/Parsing_and_serializing_XML
-https://www.dummies.com/web-design-development/html/how-to-load-xml-with-javascript-on-an-html5-page/
-
-
-
-
-
-
-
-## Pure Javascript popup windows
-
-
-
 ## Package managers
 Learning webpack, yarn, gulp, grunt
 
