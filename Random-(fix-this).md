@@ -1,21 +1,4 @@
 
-## Learn CSS grid
-
-* https://learncssgrid.com/
-* http://cssgridgarden.com/
-* https://gridbyexample.com/
-* https://gridbyexample.com/learn/
-
-
-
-## Learn CSS variables
-
-* https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables
-* https://www.w3schools.com/css/css3_variables.asp
-
-
-
-
 ## Learning AWS
 
 * https://aws.amazon.com/getting-started/
