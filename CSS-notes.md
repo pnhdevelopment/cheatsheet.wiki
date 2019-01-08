@@ -15,6 +15,21 @@
 * [Basic Link Rollover as CSS Sprite](#basic-link-rollover-as-css-sprite)
 
 
+## Learn CSS grid
+
+* https://learncssgrid.com/
+* http://cssgridgarden.com/
+* https://gridbyexample.com/
+* https://gridbyexample.com/learn/
+
+
+
+## Learn CSS variables
+
+* https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables
+* https://www.w3schools.com/css/css3_variables.asp
+
+
 ## Form styling
 
 * https://codepen.io/diegoleme/pen/cJyjF
