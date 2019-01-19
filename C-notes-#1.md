@@ -5,7 +5,7 @@
 * [Arrays](#arrays)
 * [if statements](#if-statements)
 * [Finding the number of elements in an array](#)
-
+* [Pointers](#)
 
 ## Types of variables in C
 * Integers - whole numbers which can be either positive or negative. Defined using char, int, short, long or long long.
@@ -116,4 +116,40 @@ int main()
    printf("Number of elements :%d", sizeof(arr)/sizeof(arr[0])); 
    return 0; 
 }
+```
+
+## Pointers
+
+Pointers are also variables
+
+A pointer is essentially a simple integer variable which holds a memory address that points to a value, instead of holding the actual value itself.
+
+The computer's memory is a sequential store of data, and a pointer points to a specific part of the memory. Our program can use pointers in such a way that the pointers point to a large amount of memory - depending on how much we decide to read from that point on.
+
+
+A pointer is essentially a simple integer variable which holds a memory address that points to a value, instead of holding the actual value itself.
+
+
+```
+/* define a local variable a */
+int a = 1;
+
+/* define a pointer variable, and point it to a using the & operator */
+int * pointer_to_a = &a;
+
+printf("The value a is %d\n", a);
+printf("The value of a is also %d\n", *pointer_to_a)
+
+A pointer is essentially a simple integer variable which holds a memory address that points to a value, instead of holding the actual value itself.
+
+
+```
+/* define a local variable a */
+int a = 1;
+
+/* define a pointer variable, and point it to a using the & operator */
+int * pointer_to_a = &a;
+
+printf("The value a is %d\n", a);
+printf("The value of a is also %d\n", *pointer_to_a)
 ```
