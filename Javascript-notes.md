@@ -1,11 +1,44 @@
 ## Using XML with Javascript
-* https://www.w3schools.com/xml/dom_intro.asp
-* https://www.w3schools.com/xml/xml_parser.asp
-* https://www.w3schools.com/xml/dom_examples.asp
-* https://developer.mozilla.org/en-US/docs/Web/Guide/Parsing_and_serializing_XML
-* https://www.dummies.com/web-design-development/html/how-to-load-xml-with-javascript-on-an-html5-page/
 
+"The W3C Document Object Model (DOM) is a platform and language-neutral interface that allows programs and scripts to dynamically access and update the content, structure, and style of a document."
 
+The HTML DOM defines a standard way for accessing and manipulating HTML documents. It presents an HTML document as a tree-structure.
+
+The XML DOM defines a standard way for accessing and manipulating XML documents. It presents an XML document as a tree-structure.
+
+All major browsers have a built-in XML parser to access and manipulate XML.
+
+The XML DOM (Document Object Model) defines the properties and methods for accessing and editing XML.
+
+However, before an XML document can be accessed, it must be loaded into an XML DOM object.
+
+All modern browsers have a built-in XML parser that can convert text into an XML DOM object.
+
+```
+<!DOCTYPE html>
+<html>
+<body>
+
+<p id="demo"></p>
+
+<script>
+var parser, xmlDoc;
+var text = "<bookstore><book>" +
+"<title>Everyday Italian</title>" +
+"<author>Giada De Laurentiis</author>" +
+"<year>2005</year>" +
+"</book></bookstore>";
+
+parser = new DOMParser();
+xmlDoc = parser.parseFromString(text,"text/xml");
+
+document.getElementById("demo").innerHTML =
+xmlDoc.getElementsByTagName("title")[0].childNodes[0].nodeValue;
+</script>
+
+</body>
+</html>
+```
 
 
 ## Pure Javascript popup windows
