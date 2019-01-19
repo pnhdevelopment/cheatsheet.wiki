@@ -19,6 +19,7 @@
     </div>
 </div>
 
+<style>
 .modal {
     position: fixed;
     left: 0;
@@ -59,7 +60,9 @@
     transform: scale(1.0);
     transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
 }
+</style>
 
+<script>
 var modal = document.querySelector(".modal");
 var trigger = document.querySelector(".trigger");
 var closeButton = document.querySelector(".close-button");
@@ -77,6 +80,8 @@ function windowOnClick(event) {
 trigger.addEventListener("click", toggleModal);
 closeButton.addEventListener("click", toggleModal);
 window.addEventListener("click", windowOnClick);
+  
+</script>
 ```
 
 
