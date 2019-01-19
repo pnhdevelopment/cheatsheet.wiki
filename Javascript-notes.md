@@ -1,18 +1,12 @@
 ## Using XML with Javascript
 
-"The W3C Document Object Model (DOM) is a platform and language-neutral interface that allows programs and scripts to dynamically access and update the content, structure, and style of a document."
+The W3C Document Object Model (DOM) is a platform and language-neutral interface that allows programs and scripts to dynamically access and update the content, structure, and style of a document.
 
 The HTML DOM defines a standard way for accessing and manipulating HTML documents. It presents an HTML document as a tree-structure.
 
-The XML DOM defines a standard way for accessing and manipulating XML documents. It presents an XML document as a tree-structure.
+The XML DOM defines a standard way for accessing and manipulating XML documents. It presents an XML document as a tree-structure. All major browsers have a built-in XML parser to access and manipulate XML. The XML DOM (Document Object Model) defines the properties and methods for accessing and editing XML. However, before an XML document can be accessed, it must be loaded into an XML DOM object. All modern browsers have a built-in XML parser that can convert text into an XML DOM object.
 
-All major browsers have a built-in XML parser to access and manipulate XML.
-
-The XML DOM (Document Object Model) defines the properties and methods for accessing and editing XML.
-
-However, before an XML document can be accessed, it must be loaded into an XML DOM object.
-
-All modern browsers have a built-in XML parser that can convert text into an XML DOM object.
+Example:
 
 ```
 <!DOCTYPE html>
@@ -121,16 +115,6 @@ window.addEventListener("click", windowOnClick);
 
 
 ## Fetch API
-```
-// url (required), options (optional)
-fetch('https://davidwalsh.name/some/url', {
-	method: 'get'
-}).then(function(response) {
-	
-}).catch(function(err) {
-	// Error :(
-});
-```
 
 ```
 <!DOCTYPE html>
@@ -143,9 +127,8 @@ fetch('https://davidwalsh.name/some/url', {
 <body>
   <h1>Authors</h1>
   <ul id="authors"></ul>
-</body>
-</html>
-
+  
+  <script>
  function createNode(element) {
       return document.createElement(element);
   }
@@ -174,57 +157,12 @@ fetch('https://davidwalsh.name/some/url', {
   .catch(function(error) {
     console.log(error);
   });   
-```
+  </script>
+  
+  
+</body>
+</html>
 
-
-```
-  function reqListener() {
-  var data = JSON.parse(this.responseText);
-  console.log(data);
-}
-
-function reqError(err) {
-  console.log('Fetch Error :-S', err);
-}
-
-var oReq = new XMLHttpRequest();
-oReq.onload = reqListener;
-oReq.onerror = reqError;
-oReq.open('get', './api/some.json', true);
-oReq.send();
-
-
-
-fetch('./api/some.json')
-  .then(
-    function(response) {
-      if (response.status !== 200) {
-        console.log('Looks like there was a problem. Status Code: ' +
-          response.status);
-        return;
-      }
-
-      // Examine the text in the response
-      response.json().then(function(data) {
-        console.log(data);
-      });
-    }
-  )
-  .catch(function(err) {
-    console.log('Fetch Error :-S', err);
-  });
-
-
-
-  fetch('users.json').then(function(response) {
-    console.log(response.headers.get('Content-Type'));
-    console.log(response.headers.get('Date'));
-
-    console.log(response.status);
-    console.log(response.statusText);
-    console.log(response.type);
-    console.log(response.url);
-});
 ```
 
 
@@ -256,16 +194,6 @@ request.send(null);
 
 ## Form validation
 
-When an element is valid:
-
-The element matches the :valid CSS pseudo-class; this will let you apply a specific style to valid elements.
-If the user tries to send the data, the browser will submit the form, provided there is nothing else stopping it from doing so (e.g., JavaS
-
-When an element is invalid:
-
-The element matches the :invalid CSS pseudo-class; this will let you apply a specific style to invalid elements.
-If the user tries to send the data, the browser will block the form and display an error message
-
 ```
 <!DOCTYPE html>
 <html>
@@ -273,74 +201,27 @@ If the user tries to send the data, the browser will block the form and display 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>JS Bin</title>
+  
   <style>
-  input:invalid {
-  border: 2px dashed red;
-}
+    input:invalid {
+      border: 2px solid red;
+    }
 
-input:valid {
-  border: 2px solid black;
-}
+    input:valid {
+      border: 2px solid black;
+    }
   </style>
 </head>
 <body>
-
-  
+ 
   <form>
-  <label for="choose">Would you prefer a banana or cherry?</label>
-  <input id="choose" name="i_like" required>
-  <button>Submit</button>
-</form>
-  
-  
-</body>
-</html>
-```
-
-```
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Document</title>
-  <style>
-
-input:invalid {
-  border: 2px dashed red;
-}
-
-input:valid {
-  border: 2px solid black;
-}
-    
-  </style>
-</head>
-<body>
-  
-  
-<form>
-  <label for="choose">Would you prefer a banana or a cherry?</label>
-  <input id="choose" name="i_like" required pattern="banana|cherry">
-  <button>Submit</button>
-</form>
-  
-  
-</body>
-</html>
-
-<form>
-  <div>
-    <label for="choose">Would you prefer a banana or a cherry?</label>
-    <input id="choose" name="i_like" required minlength="6" maxlength="6">
-  </div>
-  <div>
-    <label for="number">How many would you like?</label>
-    <input type="number" id="number" name="amount" value="1" min="1" max="10">
-  </div>
-  <div>
+    <label for="choose">Would you prefer a banana or cherry?</label>
+    <input id="choose" name="i_like" required>
     <button>Submit</button>
-  </div>
-</form>
+  </form>
+  
+</body>
+</html>
 ```
 
 
@@ -355,11 +236,11 @@ input:valid {
 <body>
 
  
-<form>
-  <label for="mail">I would like you to provide me an e-mail</label>
-  <input type="email" id="mail" name="mail">
-  <button>Submit</button>
-</form>
+  <form>
+    <label for="mail">I would like you to provide me an e-mail</label>
+    <input type="email" id="mail" name="mail">
+    <button>Submit</button>
+  </form>
   
   
   <script>
@@ -382,9 +263,10 @@ email.addEventListener("input", function (event) {
 </html>
 ```
 
-```
-<!-- Learn about this code on MDN: https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Form_validation -->
 
+
+
+```
 <form novalidate>
   <p>
     <label for="mail">
@@ -488,87 +370,46 @@ form.addEventListener("submit", function (event) {
 ```
 
 
+
+
 ```
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>JS Bin</title>
-  
+  <meta charset="UTF-8">
+  <title>Document</title>
   <style>
-  .email-field:valid {
-  border-color: black;
-}
-.email-field:invalid {
-  border-color: red;
-}
-
-</style>
-  
-  
-</head>
-<body>
-
-  
-<form id="signUpForm">
-  <input type="email" id="emailField" required>
-  <button id="okButton" disabled>OK</button>
-</form>
-
- 
-  
-</body>
-  
-<script>
-const signUpForm = document.getElementById('signUpForm');
-const emailField = document.getElementById('emailField');
-const okButton = document.getElementById('okButton');
-  
-emailField.addEventListener('keyup', function (event) {
-  isValidEmail = emailField.checkValidity();
-  
-  if ( isValidEmail ) {
-    okButton.disabled = false;
-  } else {
-    okButton.disabled = true;
-  }
-});
-  
-okButton.addEventListener('click', function (event) {
-  signUpForm.submit();
-});
-</script>
-  
-  
-</html>
-```
-
-
-```
-<form action="">
-  <input type="text" required>
-  <span>is </span>
-</form>
-
 input + span {
   color: #999;
 }
 
-input:focus {  
-  &:valid + span:after {
-    content: 'valid';
-    color: #0c0;
-  }
-
-  &:invalid + span:after {
+input:focus:valid + span:after {
+  content: 'valid';
+  color: #0c0;
+}
+      
+input:focus:invalid + span:after {
     content: 'invalid';
     color: #c00;
-  }
 }
+    
+</style>
+</head>
+<body>
+  <form action="">
+  <input type="text" required>
+  <span>is </span>
+</form>
+
+</body>
+</html>
+
 ```
 
+
 ## Fade in images as you scroll down
+
+```
 <!DOCTYPE html>
 <html>
 <head>
@@ -605,24 +446,48 @@ input:focus {
       transition: all 0.5s;
     }
     
+    .align-left.slide-in{
+      transform: translateX(-30%) scale(0.95);
+    }
+    
+    .align-right.slide-in{
+      transform: translateX(30%) scale(0.95);
+    }
+    
+    .slide-in.active{
+      opacity: 1;
+      transform: translate(0%) scale(1);
+    }
+    
     
   </style>
   
 </head>
 <body>
-
+   
   <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
    
-  <img src="http://via.placeholder.com/440x260" class="align-right">
+  <img src="http://via.placeholder.com/440x260" class="align-left slide-in">
   
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
+   
+  <img src="http://via.placeholder.com/440x260" class="align-right slide-in">
+  
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
+   
+  <img src="http://via.placeholder.com/440x260" class="align-left slide-in">
+  
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  
+
   <script>
     const sliderImages = document.querySelectorAll('.slide-in');
-    
-    function checkslide(e){
-        console.log(e);
-    }
-    
-    function debounce(func, wait = 200, immediate = true){
+            
+    function debounce(func, wait = 10, immediate = true){
       
       var timeout;
       
@@ -646,14 +511,14 @@ input:focus {
     
     
     function checkSlide(e){
-      
+            
       sliderImages.forEach(sliderImage => {
         
         const slideInAt = (window.scrollY + window.innerHeight) - sliderImage.height/2;
         
         const imageBottom = sliderImage.offsetTop + sliderImage.height;
         
-        const isHalfShown = slideInAt > sliderimage.offsetTop;
+        const isHalfShown = slideInAt > sliderImage.offsetTop;
         
         const isNotScrolledPast = window.scrollY < imageBottom;
         
@@ -666,22 +531,20 @@ input:focus {
         
       });
       
-      
     }
     
-    
-    window.addEventListener('scroll', checkSlide);
-    //window.addEventListener('scroll', debounce(checkslide));
+   
+   
+    //window.addEventListener('scroll', checkSlide);
+    window.addEventListener('scroll', debounce(checkSlide));
     
   </script>
   
+  
 </body>
 </html>
+```
 
-
-## slide in images as you scroll down
-
-Variation of the above.
 
 ## Primitive data types
 
@@ -699,6 +562,8 @@ a.b = 'hello';
 See:
 * https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_accordion_symbol
 * https://codepen.io/fainder/pen/AydHJ
+
+
 
 
 
@@ -747,22 +612,6 @@ See also: https://dev.to/sarah_chima/var-let-and-const--whats-the-difference-69e
 
 
 
-## Node.js based tooling
-
-* Mocha.js
-* Express.js
-* Broccoli
-* Webpack
-* Meteor
-* Keystone
-* Passport.js
-* Socket.io
-* MEAN.JS
-* ActionHero
-* Restify
-
-
-
 ## Fade in images on load
 
 ```
@@ -785,16 +634,18 @@ See also: https://dev.to/sarah_chima/var-let-and-const--whats-the-difference-69e
 </head>
 <body>
 
-  <img data-src="https://via.placeholder.com/300/09f/fff.png" alt="">
-  
+  <img data-src="https://via.placeholder.com/300/09f" alt="">
+  <img data-src="https://via.placeholder.com/300/0000FF" alt="">
+  <img data-src="https://via.placeholder.com/300/008000" alt="">
+  <img data-src="https://via.placeholder.com/300/ff0000" alt="">
   
   <script>
-[].forEach.call(document.querySelectorAll('img[data-src]'), function(img) {
-  img.setAttribute('src', img.getAttribute('data-src'));
-  img.onload = function() {
-    img.removeAttribute('data-src');
-  };
-});
+  [].forEach.call(document.querySelectorAll('img[data-src]'), function(img) {
+    img.setAttribute('src', img.getAttribute('data-src'));
+    img.onload = function() {
+      img.removeAttribute('data-src');
+    };
+  });
   </script>
 
   
@@ -849,13 +700,6 @@ function myFunction() {
 
 
 
-# Responsive image slider (with lazy loading) - pure JS
-
-To be continued...
-
-
-
-
 
 # Sequential image fade in
 ```
@@ -899,15 +743,16 @@ To be continued...
 </div>
   
   
-  <script>
-    window.onload = function() {
-      var cars = document.querySelectorAll("#cars img"), i = 1;
-      Array.prototype.forEach.call(cars, function(car) { 
-        setTimeout(function(){ car.classList.add("visible") }, 250*i)
-        i++;
-      })
-    };
-  </script>
+<script>
+  window.onload = function() {
+    var cars = document.querySelectorAll("#cars img"), i = 1;
+    Array.prototype.forEach.call(cars, function(car) { 
+      setTimeout(function(){ car.classList.add("visible") }, 250*i)
+      i++;
+    })
+  };
+</script>
+
 </body>
 </html>
 ```
