@@ -506,6 +506,30 @@ okButton.addEventListener('click', function (event) {
 </html>
 ```
 
+
+```
+<form action="">
+  <input type="text" required>
+  <span>is </span>
+</form>
+
+input + span {
+  color: #999;
+}
+
+input:focus {  
+  &:valid + span:after {
+    content: 'valid';
+    color: #0c0;
+  }
+
+  &:invalid + span:after {
+    content: 'invalid';
+    color: #c00;
+  }
+}
+```
+
 ## Fade in images as you scroll down
 <!DOCTYPE html>
 <html>
