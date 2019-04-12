@@ -1,3 +1,14 @@
+## PNG or JPG
+* https://i.stack.imgur.com/Ow8RZ.png
+
+
+## Chrome live debug
+* https://www.youtube.com/watch?v=LV5iqFIskLU
+* https://www.youtube.com/watch?v=LV5iqFIskLU
+* https://www.youtube.com/watch?v=Ucs34BkfPB0
+* https://developers.google.com/web/updates/2015/05/port-forwarding
+
+
 ## How to Force HTTPS
 
 Insert the following lines of code in the .htaccess file:
