@@ -1,1 +1,0 @@
-See https://helpx.adobe.com/au/xd/help/keyboard-shortcuts.html
