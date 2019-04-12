@@ -1,3 +1,4 @@
+Some things to learn:
 * Koa
 * Adonis
 * Express
