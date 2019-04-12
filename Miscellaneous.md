@@ -1,3 +1,22 @@
+## Package managers
+* Learn webpack, yarn, gulp, grunt
+* Learn Redux, context api, apollo (graphQL client)
+* Learn immutable state, stores, reducers, mutations, getters, actions, observables
+
+
+## Learning AWS
+
+* https://aws.amazon.com/getting-started/
+* https://cloudacademy.com/blog/3-great-tips-to-start-learning-amazon-web-services/
+* https://medium.com/@tanyaselvog/100-days-of-learning-aws-c80f5cbd448c
+* https://aws.amazon.com/training/learning-paths/
+* https://cloudacademy.com/blog/aws-certified-solutions-architect-associate-study-guide/
+* https://www.quora.com/Where-and-how-do-I-start-learning-for-AWS-as-a-beginner-no-hands-on-experience
+* https://www.quora.com/How-do-I-start-with-AWS-Do-I-have-to-learn-anything-before-it
+* https://www.quora.com/What-is-the-best-approach-to-learning-AWS-Cloud
+
+
+
 ## Internet of things (IoT)
 
 The Internet of things (IoT) is the network of devices, vehicles, and home appliances that contain electronics, software, actuators, and connectivity which allows these things to connect, interact and exchange data.
@@ -25,29 +44,3 @@ Naturally enforces a modular structure.
 Lends itself to a continuous delivery software development process. A change to a small part of the application only requires rebuilding and redeploying only one or a small number of servic
 
 It is quite common for such an architectural style to be adopted for cloud-native applications, and applications using lightweight container deployment.
-
-## Learning AWS
-
-* https://aws.amazon.com/getting-started/
-* https://cloudacademy.com/blog/3-great-tips-to-start-learning-amazon-web-services/
-* https://medium.com/@tanyaselvog/100-days-of-learning-aws-c80f5cbd448c
-* https://aws.amazon.com/training/learning-paths/
-* https://cloudacademy.com/blog/aws-certified-solutions-architect-associate-study-guide/
-* https://www.quora.com/Where-and-how-do-I-start-learning-for-AWS-as-a-beginner-no-hands-on-experience
-* https://www.quora.com/How-do-I-start-with-AWS-Do-I-have-to-learn-anything-before-it
-* https://www.quora.com/What-is-the-best-approach-to-learning-AWS-Cloud
-
-
-## Package managers
-Learning webpack, yarn, gulp, grunt
-
-
-redux, context api, apollo (graphQL client)
-
-immutable state, stores, reducers, mutations, getters, actions, observables
-
-
-Learn Python
-Learn C# and .net
-
-Node JS - Koa, Adonis, express
