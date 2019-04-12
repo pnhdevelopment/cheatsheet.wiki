@@ -13,6 +13,7 @@
 * [Loading images as backgrounds](#loading-images-as-backgrounds)
 * [CSS sliding button icon](#css-sliding-button-icon)
 * [Basic Link Rollover as CSS Sprite](#basic-link-rollover-as-css-sprite)
+* [Hamburger menu](#hamburger-menu)
 
 
 ## Learn CSS grid
@@ -415,4 +416,82 @@ a {
 a:hover {
        background-position: 0 -30px;
 }
+```
+
+## Hamburger menu
+```
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  <style>
+
+    body{
+      background: grey;
+    }
+    
+#wrapper {
+  /* background:#0D6FBA; */
+  display:inline-block;
+  /* border-radius:500px; */
+  margin:10px;
+  position: relative;
+    padding:50px;
+  cursor:pointer;
+}
+.circle {
+  width:100px;
+  height:100px;
+  position:relative;
+}
+.line {
+  position: absolute;
+  height: 12px;
+  width:100%;
+  background:white;
+  border-radius:8px;
+  transition: all cubic-bezier(0.26, 0.1, 0.27, 1.55) 0.35s;
+}
+.top {
+  top:18%;
+}
+.middle {
+  top:48%;
+}
+.bottom {
+  top:78%;
+}
+.icon.close .top {
+  transform:rotate(45deg);
+  top:48%;
+}
+.icon.close .middle, .icon.close .bottom {
+  transform:rotate(-45deg);
+  top:48%;
+}
+  </style>
+</head>
+<body>
+   
+<div id="wrapper">
+  <div class="circle icon">
+    <span class="line top"></span>
+    <span class="line middle"></span>
+    <span class="line bottom"></span>
+  </div>
+</div>
+
+<script>
+  wrapper = document.getElementById('wrapper');
+  icon = document.getElementsByClassName('icon')[0];
+
+  wrapper.addEventListener('click', function(){
+    icon.classList.toggle("close");
+  });
+</script>
+
+</body>
+</html>
 ```
