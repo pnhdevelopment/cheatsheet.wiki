@@ -1,3 +1,15 @@
+## How to Force HTTPS
+
+Insert the following lines of code in the .htaccess file:
+```
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+IMPORTANT: If you have some existing code in your .htaccess, make sure that RewriteEngine On is not repeated twice. In case the line already exists, simply copy the rest of the code without it.
+
+
 ## Package managers
 * Learn webpack, yarn, gulp, grunt
 * Learn Redux, context api, apollo (graphQL client)
