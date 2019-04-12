@@ -1,3 +1,262 @@
+## React Search form
+
+App.js
+```
+import React, { Component } from 'react';
+import { BrowserRouter as Router, Route, Link, Switch } from "react-router-dom";
+
+import Home from './Home';
+import Search from './Search';
+
+class App extends Component {
+  render() {
+    return (
+      <Router>
+        <Switch>
+          <Route exact path="/" component={Home} />
+          <Route exact path="/search" component={Search} />
+        </Switch>
+      </Router>
+    );
+  }
+}
+
+export default App;
+```
+
+Home.js
+
+```
+import React, { Component } from 'react';
+
+class Home extends Component {
+
+  constructor(props) {
+    super(props);
+
+  }
+
+  componentDidMount(){
+  }
+
+  handleSubmit(e){
+    e.preventDefault();
+    this.props.history.push({
+      pathname: '/search',
+      search: '?q=' + e.target.querySelector('input').value
+    });
+
+    console.log(e.target.querySelector('input').value);
+  }
+
+  render() {
+      return (
+        <div>
+          Home
+          <form className="form-inline my-2 my-lg-0 ml-auto" onSubmit={this.handleSubmit.bind(this)}>
+            <input
+              className="form-control mr-sm-2"
+              type="search"
+              placeholder="Search"
+              name="q" />
+            <button className="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
+          </form>
+        </div>
+      );
+  }
+
+}
+
+export default Home;
+```
+
+Search.js
+```
+import queryString from 'query-string'
+import React, { Component } from 'react';
+
+class Search extends Component {
+
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      q: null
+    };
+
+  }
+
+  componentDidMount() {
+    const values = queryString.parse(this.props.location.search);
+
+    this.setState({
+      q: values.q
+    });
+
+  }
+
+  render() {
+    
+    const { q } = this.state;
+    console.log(q);
+
+      return (
+        <div>
+          Search for {q}
+        </div>
+      );
+  }
+
+
+}
+
+export default Search;
+```
+
+-----------
+
+However, if you have a search form in the header, you'll need an arragement like this:
+
+App.js
+```
+import React, { Component, Fragment } from 'react';
+import { BrowserRouter as Router, Route, Link, Switch } from "react-router-dom";
+
+import Header from './Header';
+import Home from './Home';
+import Search from './Search';
+
+
+class App extends Component {
+  render() {
+    return (
+      <Router>
+        <React.Fragment>
+          <Header />
+          <Switch>
+            <Route exact path="/" component={Home} />
+            <Route exact path="/search" component={Search} />
+          </Switch>
+        </React.Fragment>
+      </Router>
+    );
+  }
+}
+
+export default App;
+```
+
+
+Home.js
+```
+import React, { Component } from 'react';
+
+class Home extends Component {
+
+  constructor(props) {
+    super(props);
+
+  }
+
+  render() {
+      return (
+        <div>
+          Home
+        </div>
+      );
+  }
+
+}
+
+export default Home;
+```
+
+
+Header.js
+
+```
+import React, { Component } from 'react';
+import { withRouter } from "react-router-dom";
+
+
+class Header extends Component {
+
+  handleSubmit(e){
+    e.preventDefault();
+    this.props.history.push({
+      pathname: '/search',
+      search: '?q=' + e.target.querySelector('input').value
+    });
+
+    console.log(e.target.querySelector('input').value);
+  }
+
+
+  render() {
+    return (
+      <div>
+        Header
+        <form className="form-inline my-2 my-lg-0 ml-auto" onSubmit={this.handleSubmit.bind(this)}>
+            <input
+              className="form-control mr-sm-2"
+              type="search"
+              placeholder="Search"
+              name="q" />
+            <button className="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
+          </form>
+      </div>
+    );
+  }
+}
+
+export default withRouter(Header);
+```
+
+
+Search.js
+```
+import queryString from 'query-string'
+
+import React, { Component } from 'react';
+
+
+class Search extends Component {
+
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      q: null
+    };
+
+  }
+
+  componentDidMount(){
+    this.setState({
+      q: queryString.parse(this.props.location.search).q
+    });
+  }
+
+  componentDidUpdate(nextProps){
+    if (nextProps.location !== this.props.location) {
+      this.setState({
+        q: queryString.parse(this.props.location.search).q
+      });
+    }
+  }
+
+  render() {
+    const { q } = this.state;
+      return (
+        <div>
+          <h1>Search results for {q} </h1>
+        </div>
+      );
+  }
+}
+export default Search;
+```
+
 ## How to Force HTTPS and ensure routes are preserved on refresh
 
 Insert the following lines of code in the .htaccess file:
