@@ -429,8 +429,94 @@ window.addEventListener("click", windowOnClick);
 
 ## Fade in images as you scroll
 
-Well????
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  
+  <style>
+  img {
+      opacity: 1;
+      transition: opacity 0.6s;
+    }
 
+    img[data-src] {
+        opacity: 0;
+    }
+  </style>
+  
+</head>
+<body>
+  
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p> 
+  <img data-src="http://via.placeholder.com/440x260">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
+  <img data-src="http://via.placeholder.com/640x260">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam architecto veniam laudantium commodi atque. Nam enim, eligendi nobis, adipisci quis, beatae accusantium tenetur perspiciatis quia iste cum, dolor nemo ipsum perferendis aut voluptatum facere rerum totam culpa. Nulla, nihil, omnis!</p>
+  <img data-src="http://via.placeholder.com/940x260">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique quo qui molestiae laboriosam temporibus possimus quaerat commodi explicabo obcaecati, itaque iusto aliquam cupiditate a nesciunt, ad corporis minima quam, earum pariatur deleniti iste corrupti. Ad laborum perspiciatis omnis, ipsa in, voluptas dolorum beatae, commodi ipsum quibusdam est officia. Mollitia eius dolore quo necessitatibus ad pariatur dolor repellat delectus quae beatae officiis at facere, maiores commodi quos nam distinctio tenetur, placeat fugit dignissimos impedit doloribus soluta molestiae! Aliquam quisquam, reprehenderit error numquam, quas voluptates ab. Doloribus, deserunt maiores. Officia, laudantium molestias sint blanditiis corrupti, ea, minus, cupiditate veritatis quia error eos!</p>
+  
+  
+    <script>
+const sliderImages = document.querySelectorAll('img');
+
+           
+function debounce(func, wait = 10, immediate = true){
+  
+  var timeout;
+  
+  return function(){
+    
+    var context = this, args = arguments;
+    
+    var later = function(){
+      timeout = null;
+      if(!immediate) func.apply(context, args);
+    };
+    
+    var callNow = immediate && !timeout;
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+    if(callNow) func.apply(context, args);
+    
+  }
+  
+}
+
+var isInViewport = function (elem) {
+  var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+    
+    
+function checkSlide(e){
+  sliderImages.forEach(sliderImage => {
+
+  if(isInViewport(sliderImage) && !sliderImage.getAttribute('src')){
+    sliderImage.setAttribute('src', sliderImage.getAttribute('data-src') );
+    sliderImage.onload = function() {
+      sliderImage.removeAttribute('data-src');
+    };
+  }
+  });
+}
+window.addEventListener('load', debounce(checkSlide));
+window.addEventListener('scroll', debounce(checkSlide));
+    
+  </script>
+  
+</body>
+</html>
+```
 
 
 
