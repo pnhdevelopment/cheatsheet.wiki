@@ -43,10 +43,12 @@ There are two main types of email service providers: email clients and webmail.
 ## mjml
 
 See:
+- https://mjml.io/documentation
+- https://mjml.io/try-it-live
+
 - https://mjml.io/
 - https://mjmlio.github.io/mjml-app/
 - https://github.com/mjmlio/mjml
-- https://mjml.io/documentation
 - https://mjml.io/templates
 - The app can also be integrated with a free Mailjet account, which allows you to send test emails immediately to yourself.
 
@@ -377,4 +379,3 @@ See: https://webdesign.tutsplus.com/articles/creating-a-simple-responsive-html-e
 
 - https://putsmail.com/inliner
 - https://foundation.zurb.com/emails/inliner-v2.html
-
