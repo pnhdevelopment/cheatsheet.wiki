@@ -25,8 +25,19 @@ There are two main types of email service providers: email clients and webmail.
 
 
 ## Inspiration - email newsletters
+- https://venngage.com/blog/email-newsletter-templates
+- http://email-gallery.com/
+- https://reallygoodemails.com/
+- https://www.canva.com/learn/best-email-designs/
+- http://htmlemailgallery.com/
+- http://htmlemaildesigns.com/
+- https://www.pinterest.com.au/curatedemail/email-design-inspiration/?autologin=true
+- https://uxplanet.org/16-best-email-design-examples-acf0df3a3908
+- https://reallygoodemails.com/
+- https://www.campaignmonitor.com/best-email-marketing-campaigns/
+- https://www.pinterest.com.au/search/pins/?q=email%20design
 
-- See https://venngage.com/blog/email-newsletter-templates/
+
 
 
 ## mjml
