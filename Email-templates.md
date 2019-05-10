@@ -374,8 +374,86 @@ See: https://webdesign.tutsplus.com/articles/creating-a-simple-responsive-html-e
 - Test your email. Use a service like Litmus or Email on Acid to see how your email will appear in your audience’s inboxes. This is a quick and easy way to avoid an embarrassing error. Don’t forget: once that email is sent, you can’t take it back
 
 
-
 ## CSS inliners
 
 - https://putsmail.com/inliner
 - https://foundation.zurb.com/emails/inliner-v2.html
+
+
+## Responsive column
+```
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table, th, td {
+  /* border: 1px solid black; */
+  border: none;
+}
+  
+  @media only screen and (max-width: 480px){
+    td{
+      display: block;
+      width: 100% !important;
+    }
+    
+    .verticalDivider{
+      display:none !important;
+    }
+    
+  }
+  
+  @media only screen and (max-width: 480px){
+    .horizontalDivider{
+      display: inline-block !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<table width="100%" >
+  <tr>
+    <td width="50%">
+      <img src="https://via.placeholder.com/150" alt="" width="100%">
+    </td>
+    <td class="verticalDivider" style="padding:10px">
+      <img src="https://via.placeholder.com/1x50/000" alt="">
+    </td>
+    <td class="horizontalDivider" style="display:none; text-align:center; padding-bottom: 10px">
+      <img src="https://via.placeholder.com/50x1/000" alt="">
+    </td>
+    <td width="50%">
+      <img src="https://via.placeholder.com/150" alt="" width="100%">
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
