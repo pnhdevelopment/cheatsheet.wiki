@@ -33,7 +33,7 @@ Forcing HTTPS on a Specific Folder:
 RewriteEngine On 
 RewriteCond %{HTTPS} off 
 RewriteRule ^(folder1|folder2|folder3) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-
+```
 
 ## Package managers
 * Learn webpack, yarn, gulp, grunt
