@@ -9,7 +9,7 @@
 * https://developers.google.com/web/updates/2015/05/port-forwarding
 
 
-## How to Force HTTPS
+## Force HTTPS using .htaccess 
 
 Insert the following lines of code in the .htaccess file:
 ```
@@ -19,6 +19,19 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ```
 
 IMPORTANT: If you have some existing code in your .htaccess, make sure that RewriteEngine On is not repeated twice. In case the line already exists, simply copy the rest of the code without it.
+
+```
+Forcing HTTPS on a Specific Domain
+RewriteEngine On 
+RewriteCond %{HTTP_HOST} ^yourdomain1.com [NC] 
+RewriteCond %{HTTPS} off 
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+```
+Forcing HTTPS on a Specific Folder
+RewriteEngine On 
+RewriteCond %{HTTPS} off 
+RewriteRule ^(folder1|folder2|folder3) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 
 ## Package managers
